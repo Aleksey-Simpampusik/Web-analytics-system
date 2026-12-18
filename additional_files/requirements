@@ -3,9 +3,11 @@
 fastapi
 httpx
 pytest
+pandas
 uvicorn
 jinja2
 python-multipart
+pwdlib[argon2]
 sqlalchemy
 pydantic
 psycopg

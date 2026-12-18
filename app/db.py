@@ -25,3 +25,11 @@ if __name__ == "__main__":
     with engine.connect() as connection:
         result = connection.execute(text("SELECT 1"))
         print("Все работает: ", result.scalar())
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

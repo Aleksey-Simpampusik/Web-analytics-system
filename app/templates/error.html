@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} — Аналитика продаж{% endblock %}
+
+{% block content %}
+    <div class="error-page">
+        <h1 class="page-title">Ошибка {{ status_code }}</h1>
+        <p class="error">{{ detail }}</p>
+
+        <div class="menu-buttons">
+            <a class="button" href="/analytics_sistem/main_page">Вернуться в меню</a>
+        </div>
+    </div>
+{% endblock %}

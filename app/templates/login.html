@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Вход - Аналитика продаж{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Вход в систему</h1>
+
+    {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form class="auth-form" method="post">
+        <label for="username">Логин</label>
+        <input
+            id="username"
+            type="text"
+            name="username"
+            autocomplete="username"
+            required
+        >
+
+        <label for="password">Пароль</label>
+        <input
+            id="password"
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit">Войти</button>
+    </form>
+{% endblock %}
