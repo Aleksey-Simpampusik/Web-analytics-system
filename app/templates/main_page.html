@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="page-title">Главное меню</h1>
+    <div class="menu-buttons">
+        <button type="button">Просмотр данных</button>
+        {% if role != 2 %}
+            <button type="button">Проведение анализа</button>
+        {% endif %}
+        {% if role >= 2 %}
+            <button type="button">Загрузка файла</button>
+        {% endif %}
+        <button>Выход</button>
+    </div>
+{% endblock %}
