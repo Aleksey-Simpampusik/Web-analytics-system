@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Заказ {{ order.order_id }} - Аналитика продаж{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Заказ {{ order.order_id }}</h1>
+
+    <div class="card detail-card">
+        <table class="data-table">
+            <tbody>
+                <tr><th>Order ID</th><td>{{ order.order_id }}</td></tr>
+                <tr><th>Страна</th><td>{{ country }}</td></tr>
+                <tr><th>Категория товара</th><td>{{ item_type }}</td></tr>
+                <tr><th>Канал продаж</th><td>{{ order.sales_channel }}</td></tr>
+                <tr><th>Приоритет</th><td>{{ order.order_priority }}</td></tr>
+                <tr><th>Дата заказа</th><td>{{ order.order_date }}</td></tr>
+                <tr><th>Дата отгрузки</th><td>{{ order.ship_date }}</td></tr>
+                <tr><th>Количество</th><td>{{ order.units_sold }}</td></tr>
+                <tr><th>Цена за единицу</th><td>${{ "%.2f"|format(order.unit_price) }}</td></tr>
+                <tr><th>Себестоимость единицы</th><td>${{ "%.2f"|format(order.unit_cost) }}</td></tr>
+                <tr><th>Выручка</th><td>${{ "%.2f"|format(order.total_revenue) }}</td></tr>
+                <tr><th>Себестоимость</th><td>${{ "%.2f"|format(order.total_cost) }}</td></tr>
+                <tr><th>Прибыль</th><td>${{ "%.2f"|format(order.total_profit) }}</td></tr>
+            </tbody>
+        </table>
+
+        <div class="detail-actions">
+            <a class="button button--small" href="/analytics_sistem/orders">← К списку</a>
+            {% if role >= 3 %}
+                <a class="button button--small" href="/analytics_sistem/orders/{{ order.order_id }}/edit">Редактировать</a>
+                <form
+                    method="post"
+                    action="/analytics_sistem/orders/{{ order.order_id }}/delete"
+                    class="inline-form"
+                    onsubmit="return confirm('Удалить заказ {{ order.order_id }}?')"
+                >
+                    <button type="submit" class="button button--small button--danger">Удалить</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

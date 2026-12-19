@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}{{ "Редактирование заказа" if order else "Новый заказ" }} - Аналитика продаж{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">{{ "Редактирование заказа " ~ order.order_id if order else "Новый заказ" }}</h1>
+
+    {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form class="auth-form order-form" method="post">
+        {% if order is none %}
+            <label for="order_id">Order ID</label>
+            <input
+                id="order_id"
+                type="number"
+                name="order_id"
+                min="1"
+                value="{{ form_values.get('order_id', '') }}"
+                required
+            >
+        {% endif %}
+
+        <label for="country_id">Страна</label>
+        <select id="country_id" name="country_id" required>
+            <option value="">— Выберите страну —</option>
+            {% for country in options.countries %}
+                <option value="{{ country.id }}" {{ "selected" if form_values.get("country_id") == country.id|string else "" }}>
+                    {{ country.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="item_type_id">Категория товара</label>
+        <select id="item_type_id" name="item_type_id" required>
+            <option value="">— Выберите категорию —</option>
+            {% for item in options.item_types %}
+                <option value="{{ item.id }}" {{ "selected" if form_values.get("item_type_id") == item.id|string else "" }}>
+                    {{ item.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="order_date">Дата заказа</label>
+        <input
+            id="order_date"
+            type="date"
+            name="order_date"
+            value="{{ form_values.get('order_date', '') }}"
+            required
+        >
+
+        <label for="ship_date">Дата отгрузки</label>
+        <input
+            id="ship_date"
+            type="date"
+            name="ship_date"
+            value="{{ form_values.get('ship_date', '') }}"
+            required
+        >
+
+        <label for="sales_channel">Канал продаж</label>
+        <select id="sales_channel" name="sales_channel" required>
+            <option value="Online" {{ "selected" if form_values.get("sales_channel") == "Online" else "" }}>Online</option>
+            <option value="Offline" {{ "selected" if form_values.get("sales_channel") == "Offline" else "" }}>Offline</option>
+        </select>
+
+        <label for="order_priority">Приоритет</label>
+        <select id="order_priority" name="order_priority" required>
+            {% for code, label in [("L", "L — низкий"), ("M", "M — средний"), ("H", "H — высокий"), ("C", "C — критический")] %}
+                <option value="{{ code }}" {{ "selected" if form_values.get("order_priority", "M") == code else "" }}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="units_sold">Количество проданных единиц</label>
+        <input
+            id="units_sold"
+            type="number"
+            name="units_sold"
+            min="1"
+            step="1"
+            value="{{ form_values.get('units_sold', '') }}"
+            required
+        >
+
+        <label for="unit_price">Цена за единицу ($)</label>
+        <input
+            id="unit_price"
+            type="number"
+            name="unit_price"
+            min="0"
+            step="0.01"
+            value="{{ form_values.get('unit_price', '') }}"
+            required
+        >
+
+        <label for="unit_cost">Себестоимость за единицу ($)</label>
+        <input
+            id="unit_cost"
+            type="number"
+            name="unit_cost"
+            min="0"
+            step="0.01"
+            value="{{ form_values.get('unit_cost', '') }}"
+            required
+        >
+
+        <p class="card__note">Выручка, себестоимость и прибыль рассчитываются автоматически на сервере.</p>
+
+        <button type="submit">{{ "Сохранить изменения" if order else "Создать заказ" }}</button>
+        <a class="button button--secondary" href="{{ '/analytics_sistem/orders/' ~ order.order_id if order else '/analytics_sistem/orders' }}">Отмена</a>
+    </form>
+{% endblock %}

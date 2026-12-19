@@ -6,14 +6,14 @@
     <h1 class="page-title">Главное меню</h1>
 
     <div class="menu-buttons">
-        <button type="button">Просмотр данных</button>
+        <a class="button" href="/analytics_sistem/orders">Просмотр данных</a>
 
         {% if role >= 2 %}
-            <button type="button">Проведение анализа</button>
+            <a class="button" href="/analytics_sistem/analytics">Проведение анализа</a>
         {% endif %}
 
         {% if role >= 3 %}
-            <button type="button">Загрузка файла</button>
+            <a class="button" href="/analytics_sistem/upload">Загрузка файла</a>
         {% endif %}
     </div>
 {% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация - Аналитика продаж{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Регистрация</h1>
+
+    {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form class="auth-form" method="post">
+        <label for="username">Логин (от 3 символов: буквы, цифры, _)</label>
+        <input
+            id="username"
+            type="text"
+            name="username"
+            value="{{ username }}"
+            autocomplete="username"
+            minlength="3"
+            maxlength="60"
+            required
+        >
+
+        <label for="password">Пароль (от 6 символов)</label>
+        <input
+            id="password"
+            type="password"
+            name="password"
+            autocomplete="new-password"
+            minlength="6"
+            required
+        >
+
+        <label for="confirm_password">Повторите пароль</label>
+        <input
+            id="confirm_password"
+            type="password"
+            name="confirm_password"
+            autocomplete="new-password"
+            minlength="6"
+            required
+        >
+
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <p class="auth-switch">
+        Уже есть аккаунт? <a href="/analytics_sistem/login">Войти</a>
+    </p>
+{% endblock %}

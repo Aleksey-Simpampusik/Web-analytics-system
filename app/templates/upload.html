@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Загрузка CSV - Аналитика продаж{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Загрузка заказов из CSV</h1>
+
+    {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form class="auth-form upload-form" method="post" enctype="multipart/form-data">
+        <label for="file">CSV-файл с заказами</label>
+        <input id="file" type="file" name="file" accept=".csv" required>
+        <p class="card__note">
+            Ожидаются колонки: Order ID, Country, Item Type, Sales Channel, Order Priority,
+            Order Date, Ship Date, Units Sold, Unit Price, Unit Cost.
+            Даты — в формате ММ/ДД/ГГГГ. Дубли Order ID пропускаются.
+        </p>
+        <button type="submit">Загрузить и обработать</button>
+        <a class="button button--secondary" href="/analytics_sistem/main_page">← В меню</a>
+    </form>
+
+    {% if result %}
+        <div class="card upload-result">
+            <h2>Результат импорта</h2>
+            <div class="summary">
+                <span>Загружено: <strong>{{ result.imported }}</strong></span>
+                <span>Дублей пропущено: <strong>{{ result.skipped_duplicates }}</strong></span>
+                <span>Ошибок: <strong>{{ result.failed }}</strong></span>
+            </div>
+
+            {% if result.errors %}
+                <h3>Первые ошибки строк</h3>
+                <ul class="error-list">
+                    {% for message in result.errors %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+                {% if result.failed > result.errors|length %}
+                    <p class="card__note">Показаны первые {{ result.errors|length }} ошибок из {{ result.failed }}.</p>
+                {% endif %}
+            {% endif %}
+
+            <div class="detail-actions">
+                <a class="button button--small" href="/analytics_sistem/orders">Перейти к заказам</a>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
